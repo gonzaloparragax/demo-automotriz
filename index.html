@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Demo CRM & Taller Automotriz</title>
+  <style>
+    :root {
+      --primary: #0f172a;
+      --accent: #ea580c;
+      --accent-dark: #c2410c;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --st-diag: #dbeafe; --st-diag-t: #1d4ed8;
+      --st-rep: #fef3c7; --st-rep-t: #b45309;
+      --st-trab: #ffedd5; --st-trab-t: #c2410c;
+      --st-ok: #dcfce7; --st-ok-t: #15803d;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.5; }
+    header {
+      background: var(--primary);
+      color: #fff;
+      padding: 1rem 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .brand { font-weight: 800; font-size: 1.15rem; }
+    .brand span { color: var(--accent); }
+    .tabs { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+    .tab-btn {
+      background: rgba(255,255,255,0.12);
+      color: #fff;
+      border: none;
+      padding: 0.5rem 0.85rem;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+    .tab-btn.active { background: var(--accent); }
+    main { max-width: 1000px; margin: 1.25rem auto; padding: 0 1rem; }
+    .section { display: none; }
+    .section.active { display: block; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.25rem;
+      margin-bottom: 1.25rem;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+    }
+    h2 { font-size: 1.15rem; margin-bottom: 0.75rem; }
+    p.muted { color: var(--muted); font-size: 0.9rem; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 1rem; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0.75rem; margin-bottom: 1rem; }
+    .stat { background: #fff; border: 1px solid var(--border); border-radius: 8px; padding: 0.85rem; }
+    .stat-num { font-size: 1.45rem; font-weight: 800; }
+    label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.25rem; }
+    input, select {
+      width: 100%;
+      padding: 0.55rem 0.7rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-size: 0.95rem;
+      margin-bottom: 0.75rem;
+    }
+    .btn {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 0.6rem 1rem;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+    .btn:hover { background: var(--accent-dark); }
+    .btn-sm { padding: 0.35rem 0.6rem; font-size: 0.78rem; background: #1e293b; }
+    .badge {
+      display: inline-block;
+      padding: 0.22rem 0.6rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+    .b-0 { background: var(--st-diag); color: var(--st-diag-t); }
+    .b-1 { background: var(--st-rep); color: var(--st-rep-t); }
+    .b-2 { background: var(--st-trab); color: var(--st-trab-t); }
+    .b-3 { background: var(--st-ok); color: var(--st-ok-t); }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; margin-top: 0.5rem; font-size: 0.9rem; }
+    th, td { border-bottom: 1px solid var(--border); padding: 0.65rem 0.5rem; text-align: left; }
+    th { background: #f8fafc; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">AUTOMOTRIZ <span>DEMO</span> | Taller, Repuestos y CRM</div>
+    <nav class="tabs">
+      <button class="tab-btn active" onclick="showTab('taller', this)">1. Procesos de Taller</button>
+      <button class="tab-btn" onclick="showTab('repuestos', this)">2. Orden y Repuestos</button>
+      <button class="tab-btn" onclick="showTab('crm', this)">3. Historial / CRM</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- PESTAÑA 1: FLUJO DE PROCESOS DE TRABAJO -->
+    <section id="taller" class="section active">
+      <div class="grid-4">
+        <div class="stat"><p class="muted">En Diagnóstico</p><div class="stat-num" style="color:#1d4ed8" id="c-0">1</div></div>
+        <div class="stat"><p class="muted">Esperando Repuesto</p><div class="stat-num" style="color:#b45309" id="c-1">1</div></div>
+        <div class="stat"><p class="muted">En Reparación</p><div class="stat-num" style="color:#c2410c" id="c-2">1</div></div>
+        <div class="stat"><p class="muted">Listos para Entrega</p><div class="stat-num" style="color:#15803d" id="c-3">1</div></div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h2>Ingresar Vehículo al Taller</h2>
+          <label>Placa</label>
+          <input id="in-placa" type="text" placeholder="Ej. B4X-812" />
+          <label>Vehículo (Marca / Modelo)</label>
+          <input id="in-auto" type="text" placeholder="Ej. Toyota Hilux 2021" />
+          <label>Cliente</label>
+          <input id="in-cliente" type="text" placeholder="Ej. Marco Rojas" />
+          <label>Servicio / Falla reportada</label>
+          <input id="in-falla" type="text" placeholder="Ej. Mantenimiento 10,000 km + frenos" />
+          <button class="btn" onclick="agregarOrden()">+ Crear Orden de Trabajo</button>
+        </div>
+
+        <div class="card">
+          <h2>Estado de Vehículos en Taller</h2>
+          <p class="muted" style="margin-bottom:0.5rem;">Haz clic en <strong>Avanzar etapa</strong> para mover el auto por el flujo de trabajo:</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Placa / Auto</th>
+                  <th>Trabajo</th>
+                  <th>Etapa Actual</th>
+                  <th>Acción</th>
+                </tr>
+              </thead>
+              <tbody id="tabla-taller"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PESTAÑA 2: ORDEN DE SERVICIO + REPUESTOS -->
+    <section id="repuestos" class="section">
+      <div class="grid-2">
+        <div class="card">
+          <h2>Agregar Repuesto o Servicio a Orden</h2>
+          <label>Vehículo / Placa</label>
+          <select id="rep-placa">
+            <option value="ABC-123 (Nissan Versa)">ABC-123 — Nissan Versa</option>
+            <option value="F9K-450 (Hyundai Tucson)">F9K-450 — Hyundai Tucson</option>
+            <option value="D2M-901 (Kia Rio)">D2M-901 — Kia Rio</option>
+          </select>
+          <label>Repuesto / Mano de obra</label>
+          <select id="rep-item">
+            <option value="Kit Filtro Aceite + Aire|85">Kit Filtro Aceite + Aire — S/ 85</option>
+            <option value="Aceite Sintético 5W-30 (Galón)|140">Aceite Sintético 5W-30 (Galón) — S/ 140</option>
+            <option value="Juego Pastillas de Freno Del.|110">Juego Pastillas de Freno Del. — S/ 110</option>
+            <option value="Mano de Obra Mantenimiento|90">Mano de Obra Mantenimiento — S/ 90</option>
+            <option value="Escaneo Computarizado|60">Escaneo Computarizado — S/ 60</option>
+          </select>
+          <button class="btn" onclick="agregarRepuesto()">+ Agregar a la Orden</button>
+        </div>
+
+        <div class="card">
+          <h2>Cotización / Liquidación Actual: <span style="color:var(--accent)" id="total-orden">S/ 315.00</span></h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Placa</th>
+                  <th>Detalle</th>
+                  <th>Subtotal</th>
+                </tr>
+              </thead>
+              <tbody id="tabla-repuestos">
+                <tr><td>ABC-123</td><td>Aceite Sintético 5W-30 (Galón)</td><td>S/ 140.00</td></tr>
+                <tr><td>ABC-123</td><td>Kit Filtro Aceite + Aire</td><td>S/ 85.00</td></tr>
+                <tr><td>ABC-123</td><td>Mano de Obra Mantenimiento</td><td>S/ 90.00</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PESTAÑA 3: CRM E HISTORIAL POR PLACA -->
+    <section id="crm" class="section">
+      <div class="card">
+        <h2>Base de Clientes, Historial y Recordatorios (CRM)</h2>
+        <p class="muted" style="margin-bottom:0.75rem;">Busca por placa o nombre para ver servicios anteriores y cuándo toca su próximo mantenimiento:</p>
+        <div style="max-width:360px;">
+          <input id="buscar-crm" type="text" placeholder="Buscar placa (ej. ABC-123, F9K...)" onkeyup="filtrarCRM()" />
+        </div>
+        <div class="table-wrap">
+          <table id="tabla-crm">
+            <thead>
+              <tr>
+                <th>Placa / Vehículo</th>
+                <th>Cliente</th>
+                <th>Último Servicio</th>
+                <th>Próximo Recordatorio</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>ABC-123</strong><br><small>Nissan Versa</small></td>
+                <td>Carlos Paredes<br><small>987 654 321</small></td>
+                <td>Cambio de aceite + filtros (15/10/2026)</td>
+                <td><span class="badge b-1">Toca en 5 días (5,000 km)</span></td>
+              </tr>
+              <tr>
+                <td><strong>F9K-450</strong><br><small>Hyundai Tucson</small></td>
+                <td>Elena Gómez<br><small>945 112 233</small></td>
+                <td>Cambio de pastillas y rectificado (02/11/2026)</td>
+                <td><span class="badge b-3">Al día</span></td>
+              </tr>
+              <tr>
+                <td><strong>D2M-901</strong><br><small>Kia Rio</small></td>
+                <td>Luis Fernández<br><small>912 334 556</small></td>
+                <td>Afinamiento y bujías (10/08/2026)</td>
+                <td><span class="badge b-2">Mantenimiento vencido</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const etapas = ['1. Diagnóstico', '2. Esperando Repuesto', '3. En Reparación', '4. Listo para Entrega'];
+    let ordenes = [
+      { placa: 'ABC-123', auto: 'Nissan Versa', cliente: 'Carlos Paredes', falla: 'Cambio de aceite y frenos', etapa: 2 },
+      { placa: 'F9K-450', auto: 'Hyundai Tucson', cliente: 'Elena Gómez', falla: 'Revisión suspensión delantera', etapa: 1 },
+      { placa: 'D2M-901', auto: 'Kia Rio', cliente: 'Luis Fernández', falla: 'Escaneo check engine', etapa: 0 },
+      { placa: 'B7P-310', auto: 'Toyota Yaris', cliente: 'Jorge Ruiz', falla: 'Afinamiento completo', etapa: 3 }
+    ];
+    let totalOrden = 315;
+
+    function showTab(id, btn) {
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      if (btn) btn.classList.add('active');
+    }
+
+    function renderTaller() {
+      const tbody = document.getElementById('tabla-taller');
+      tbody.innerHTML = '';
+      const counts = [0, 0, 0, 0];
+
+      ordenes.forEach((o, i) => {
+        counts[o.etapa]++;
+        tbody.innerHTML += `
+          <tr>
+            <td><strong>${o.placa}</strong><br><small style="color:#64748b">${o.auto} (${o.cliente})</small></td>
+            <td>${o.falla}</td>
+            <td><span class="badge b-${o.etapa}">${etapas[o.etapa]}</span></td>
+            <td><button class="btn btn-sm" onclick="avanzarEtapa(${i})">Avanzar etapa</button></td>
+          </tr>
+        `;
+      });
+
+      for (let k = 0; k < 4; k++) document.getElementById('c-' + k).textContent = counts[k];
+    }
+
+    function avanzarEtapa(i) {
+      ordenes[i].etapa = (ordenes[i].etapa + 1) % etapas.length;
+      renderTaller();
+    }
+
+    function agregarOrden() {
+      const placa = document.getElementById('in-placa').value.trim().toUpperCase();
+      const auto = document.getElementById('in-auto').value.trim() || 'Vehículo';
+      const cliente = document.getElementById('in-cliente').value.trim() || 'Cliente';
+      const falla = document.getElementById('in-falla').value.trim() || 'Revisión general';
+      if (!placa) return alert('Ingresa la placa del vehículo.');
+
+      ordenes.unshift({ placa, auto, cliente, falla, etapa: 0 });
+      document.getElementById('in-placa').value = '';
+      document.getElementById('in-auto').value = '';
+      document.getElementById('in-cliente').value = '';
+      document.getElementById('in-falla').value = '';
+      renderTaller();
+    }
+
+    function agregarRepuesto() {
+      const placa = document.getElementById('rep-placa').value.split(' ')[0];
+      const item = document.getElementById('rep-item').value.split('|');
+      const monto = parseFloat(item[1]);
+      totalOrden += monto;
+      document.getElementById('total-orden').textContent = 'S/ ' + totalOrden.toFixed(2);
+      const tbody = document.getElementById('tabla-repuestos');
+      tbody.innerHTML = `<tr><td>${placa}</td><td>${item[0]}</td><td>S/ ${monto.toFixed(2)}</td></tr>` + tbody.innerHTML;
+    }
+
+    function filtrarCRM() {
+      const q = document.getElementById('buscar-crm').value.toLowerCase();
+      document.querySelectorAll('#tabla-crm tbody tr').forEach(tr => {
+        tr.style.display = tr.textContent.toLowerCase().includes(q) ? '' : 'none';
+      });
+    }
+
+    renderTaller();
+  </script>
+</body>
+</html>
